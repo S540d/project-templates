@@ -6,7 +6,7 @@ name: Reusable CI Quality
 #     quality:
 #       uses: S540d/project-templates/.github/workflows/reusable-ci-quality.yml@v2
 #       with:
-#         node_version: '20'
+#         # node_version: '26'   # nur falls ohne .nvmrc; Standard: .nvmrc (#195)
 #         run_lint: true
 #         run_typecheck: true
 #         run_tests: true
@@ -15,10 +15,15 @@ on:
   workflow_call:
     inputs:
       node_version:
-        description: 'Node.js Version'
+        description: 'Node.js-Version (überschreibt node_version_file; leer = .nvmrc verwenden)'
         required: false
         type: string
-        default: '20'
+        default: ''
+      node_version_file:
+        description: 'Datei mit der Node-Version (#195: .nvmrc ist die einzige Quelle)'
+        required: false
+        type: string
+        default: '.nvmrc'
       run_lint:
         required: false
         type: boolean
@@ -67,6 +72,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node_version }}
+          node-version-file: ${{ inputs.node_version == '' && inputs.node_version_file || '' }}
           cache: npm
 
       - name: Install dependencies
