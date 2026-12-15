@@ -16,7 +16,7 @@ jobs:
   quality:
     uses: S540d/project-templates/.github/workflows/reusable-ci-quality.yml@v1
     with:
-      node_version: '20'
+      # Node-Version kommt aus .nvmrc (#195); nur ohne .nvmrc: node_version: '26'
       run_lint: true
       run_typecheck: true
       run_tests: true

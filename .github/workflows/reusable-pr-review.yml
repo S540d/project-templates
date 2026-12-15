@@ -72,7 +72,7 @@ jobs:
       - name: Checkout PR branch
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.head.ref }}
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
       - name: Resolve head SHA
@@ -103,7 +103,7 @@ jobs:
           fi
 
           # Multiline-safe via Delimiter
-          EOF_MARKER="EOF_$(date +%s)"
+          EOF_MARKER="EOF_$(openssl rand -hex 16)"
           {
             echo "diff<<$EOF_MARKER"
             echo "$DIFF"
@@ -182,7 +182,7 @@ jobs:
             echo "⚠️ ANTHROPIC_API_KEY nicht gesetzt – Review übersprungen, Gate offen."
             echo "findings=no" >> "$GITHUB_OUTPUT"
             echo "skipped=true" >> "$GITHUB_OUTPUT"
-            EOF_SKIP="SKIP_$(date +%s)"
+            EOF_SKIP="SKIP_$(openssl rand -hex 16)"
             {
               echo "review_text<<$EOF_SKIP"
               echo "⚠️ *Review übersprungen: ANTHROPIC_API_KEY ist nicht als Repository-Secret gesetzt.*"
@@ -238,7 +238,7 @@ jobs:
             | sed '/^INLINE_COMMENTS_START$/,/^INLINE_COMMENTS_END$/d' \
             | sed '/^FINDINGS:[[:space:]]*\(yes\|no\)[[:space:]]*$/Id')
 
-          EOF_MARKER="EOF_$(date +%s)"
+          EOF_MARKER="EOF_$(openssl rand -hex 16)"
           {
             echo "review_text<<$EOF_MARKER"
             echo "$DISPLAY_TEXT"
@@ -246,7 +246,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
           # Rohtext (mit Inline-Block) für den Inline-Step durchreichen.
-          EOF_MARKER2="RAW_$(date +%s)"
+          EOF_MARKER2="RAW_$(openssl rand -hex 16)"
           {
             echo "raw_text<<$EOF_MARKER2"
             echo "$REVIEW_TEXT"
